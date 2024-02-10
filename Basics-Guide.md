@@ -24,6 +24,7 @@ anim.image_speed = 0.5;
 anim.image_angle = 90;
 ``` 
 Note: "anim" is not part of the library - you can call that variable whatever you like!
+
 All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call animation_play() again, or use animation_change(). 
 - animation_play will reset everything about the animation, such as changed variables, effects, the queue, etc. 
 - animation_change will change the sprite and update relevant values like FPS without resetting anything.
@@ -66,7 +67,9 @@ However, there is one function available if you need your mask to match the stat
 ```
 animation_set_instance_mask(true, true);
 ``` 
-IMPORTANT: Using this function WILL change the object's variables, such as mask_index and image_index, as these are the only way to manipulate the object's mask. If you pass ``true`` for ``_use_scale`` and ``_use_angle``, then the object's image_xscale, image_yscale, and image_angle will also change.
+> [!IMPORTANT]
+> Using this function WILL change the object's variables, such as mask_index and image_index, as these are the only way to manipulate the object's mask. If you pass ``true`` for ``_use_scale`` and ``_use_angle``, then the object's image_xscale, image_yscale, and image_angle will also change.
+
 
 ## Other useful functions
 GM Animate also has a handful of other handy functions:
