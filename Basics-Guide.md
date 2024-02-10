@@ -1,12 +1,12 @@
 # Basics Guide
-### Adding GM Animate to your project
+## Adding GM Animate to your project
 1. [Download the .yymps file](https://github.com/KormexGit/GM-Animate/releases/tag/v0.1.0-alpha)
 2. While your project is open, either drag the file in, or go to the tools menu at the top, hit import local package, and select the file
 3. Click "add all" and then "import"
 4. A folder called "GM Animate" should appear in your asset browser
 5. You're all set! 
 
-### Playing your object's animations with GM Animate
+## Playing your object's animations with GM Animate
 You can get the same functionality as assigning a sprite to an object by adding two lines of code.
 In the create event:
 ```
@@ -30,14 +30,14 @@ All of GM's built in image_* variables are included, with the same names. sprite
 
 With that, you should be able to do everything GM's built in animation can do. Now for the fun stuff!
 
-### Using effects
+## Using effects
 Effects can be applied to your animation with just one line of code!
 ```
 animation_effect_shake(30, 5);
 ```
 This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the effects page (//link here) for details on each effect.
 
-### Playing multiple animations on one object
+## Playing multiple animations on one object
 To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_play plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
 ```
 animation_play(//your sprite, true, 1);
@@ -51,7 +51,7 @@ animation_effect_hitstop(10, all);
 This would apply a shake effect to just track 1, and apply a hitstop effect to every track.
 Note: Tracks cannot be negative numbers or floats, and it's recommended to count up tracks from 0, such as having tracks 0, 1, 2, 3, etc. Doing something like having tracks 0 and 1000 will have a negative effect on performance.
 
-### Using the animation queue
+## Using the animation queue
 The animation queue allows you to queue up multiple animations to play one after another automatically. If any sprites have been added to the queue, then the animation at the front of the queue will automatically play when the current animation has finished. 
 To queue an animation, use animation_queue_add:
 ```
@@ -60,7 +60,7 @@ animation_queue_add(//sprite to queue goes here!);
 That's it! The sprite you pass will automatically be swapped to whenever the current animation finishes. You can queue as many animations as you want. If multiple animations are queued, they will all play in sequence.
 Check out the queue page (//link here) for more info!
 
-### Handling collision
+## Handling collision
 Unlike GM's built in animation variables, changing the variables used by GM Animate do not affect the object's mask at all. In most cases, setting ``mask_index`` to something like your idle sprite is sufficient for setting up your mask. Since GM Animate does not change any of the object's own variables normally, you can manipulate the mask yourself in whatever way suits you.
 However, there is one function available if you need your mask to match the state of a currently playing animation:
 ```
@@ -68,7 +68,7 @@ animation_set_instance_mask(true, true);
 ``` 
 IMPORTANT: Using this function WILL change the object's variables, such as mask_index and image_index, as these are the only way to manipulate the object's mask. If you pass ``true`` for ``_use_scale`` and ``_use_angle``, then the object's image_xscale, image_yscale, and image_angle will also change.
 
-### Other useful functions
+## Other useful functions
 GM Animate also has a handful of other handy functions:
 ```
 var anim = animation_get(2);
