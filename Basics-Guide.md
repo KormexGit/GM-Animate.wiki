@@ -41,9 +41,11 @@ This would make the animation shake for 30 frames. You can have as many effects 
 ## Playing multiple animations on one object
 To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_play plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
 ```
-animation_play(//your sprite, true, 1);
+body_anim = animation_play(spr_idle, true, 0);
+weapon_anim = animation_play(spr_gun_idle, true, 1);
+effects_anim = animation_play(spr_muzzle_flash, false, 2);
 ``` 
-With this, the animation played on track 0 and this new animation played on track 1 will each animate independently, and you can change their variables separately as well.
+With this, the animations played on tracks 0, 1, and 2 will each animate independently, and you can change their variables separately as well.
 Most functions in the library have a track argument to apply them to a specific track. Some functions can also take ``all`` as the track to apply it to every active track at once.
 ```
 animation_effect_shake(30, 5, 1);
