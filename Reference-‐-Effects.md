@@ -1,7 +1,7 @@
 All effects can be applied with just a single line of code! The effect will progress automatically, and you can run as many effects as you want at once (you can even stack the same effect multiple times!)
 
 > [!IMPORTANT]
-> Effects to not affect the animation's editable variables like image_xscale, image_speed, etc. They instead use their own private offset variables.
+> Effects do not affect the animation's built in variables like image_xscale, image_speed, etc. They instead use their own private offset variables.
 
 # Animation Curves for Effects
 Some effects use animation curves. There are a handful of animation curves included in the Animation Curves folder, but you can also make your own. If you do so, follow this format:
