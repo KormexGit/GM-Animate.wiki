@@ -37,10 +37,10 @@ sprite_index is present, but changing it directly will not update the framerate 
 
 # Additional variables that you are free to edit
 - loop
-> boolean, determines if the animation loops or not. Can also be accessed with animation_get_looping and animation_set_looping.
+    - boolean, determines if the animation loops or not. Can also be accessed with animation_get_looping and animation_set_looping.
 
 - paused
-> boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with animation_get_pause, animation_set_pause, and animation_set_pause_all.
+    - boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with animation_get_pause, animation_set_pause, and animation_set_pause_all.
 
 > [!NOTE]
 > Pausing is different from the hitstop effect. Pausing will pause everything, including effects, while hitstop only stops the animation itself and effects continue updating.
