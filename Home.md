@@ -1,4 +1,4 @@
-Welcome to the GM-Animate wiki! If you're using GM Animate for the first time, check out the [basics guide](Basics-Guide)!
+If you're using GM Animate for the first time, check out the [basics guide](Basics-Guide)!
 
 For information about editing an animation's variables, check out [Animation Struct and Variables](Animation-Struct-and-Variables).
 
