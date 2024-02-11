@@ -1,4 +1,4 @@
-All effects can be added with just a single line of code! The effect will progress automatically, and you can run as many effects as you want at once (you can even stack the same effect multiple times!)
+All effects can be applied with just a single line of code! The effect will progress automatically, and you can run as many effects as you want at once (you can even stack the same effect multiple times!)
 
 > [!IMPORTANT]
 > Effects to not affect the animation's editable variables like image_xscale, image_speed, etc. They instead use their own private offset variables.
