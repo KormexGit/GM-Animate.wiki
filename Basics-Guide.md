@@ -9,8 +9,9 @@
 ## Playing your object's animations with GM Animate
 You can get the same functionality as assigning a sprite to an object by adding two lines of code.
 In the create event:
+
 ```gml
-anim = animation_play(//your sprite here!);
+anim = animation_play(spr_idle);
 ```
 
 In the draw event:
@@ -19,10 +20,12 @@ animation_draw();
 ```
 
 Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
+
 ```
 anim.image_speed = 0.5;
 anim.image_angle = 90;
 ``` 
+
 "anim" is not part of the library - you can call that variable whatever you like! animation_play returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
 
 All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call animation_play() again, or use animation_change(). 
@@ -36,6 +39,7 @@ With that, you should be able to do everything GM's built in animation can do. N
 
 ## Using effects
 Effects can be applied to your animation with just one line of code!
+
 ```gml
 animation_effect_shake(30, 5);
 ```
@@ -78,10 +82,12 @@ animation_set_instance_mask(true, true);
 
 ## Other useful functions
 GM Animate also has a handful of other handy functions:
+
 ```gml
 var anim = animation_get(2);
 anim.image_xscale = -1;
 ```
+
 animation_get allows you to retrieve an animation's struct so you can change it's variables. Useful if you opted not to store it in a variable when you first called animation_play.
 
 ```gml
@@ -96,6 +102,7 @@ if animation_on_frame(6) {
     part_particles_create(part_system, x, y, part_sparks, 5);
 }
 ```
+
 animation_on_frame checks if an animation is on the specified frame. It will return true every step that the animation is on that frame.
 
 ```gml
@@ -103,6 +110,7 @@ if animation_enter_frame(10) {
     instance_create_layer(x, y, "Hitboxes", obj_hitbox);
 }
 ```
+
 animation_enter_frame is similar to animation_on_frame, but it will only return true on the first step that the animation hits the specified frame.
 
 There are also a variety of functions to pausing and unpausing your animations to go alongside your pause system. Check out the pausing page here! (//link goes here)
