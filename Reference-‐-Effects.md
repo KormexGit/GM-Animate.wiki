@@ -9,6 +9,11 @@ Some effects use animation curves. There are a handful of animation curves inclu
 
 ![image](https://github.com/KormexGit/GM-Animate/assets/100942509/7d1b8072-6476-4629-9863-68dfa0714570)
 
+List of included animation curve names:
+- animation_curve_bounce_once
+- animation_curve_bounce_twice
+(more coming soon!)
+
 &nbsp;
 &nbsp;
 
