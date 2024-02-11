@@ -1,7 +1,7 @@
 This section has all the basic and miscellaneous functions that aren't tied to any specific system.
 
 # animation_play
-Plays an animation by creating a new [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) and adding it to the `animations` array on the calling instance. The array index used will be the same as the track used. If animation_play is called again for a track it was already previously called for, the existing animation struct will be overwritten, meaning all variable changes, effects, etc. will be reset. This is useful if you want to change a track to a new sprite without carrying anything from before over. If you want to just change the sprite without resetting things, use [animation_change](animation_change) instead.
+Plays an animation by creating a new [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) and adding it to the `animations` array on the calling instance. The array index used will be the same as the track used. If animation_play is called again for a track it was already previously called for, the existing animation struct will be overwritten, meaning all variable changes, effects, etc. will be reset. This is useful if you want to change a track to a new sprite without carrying anything from before over. If you want to just change the sprite without resetting things, use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change) instead.
 
 > [!IMPORTANT]
 > This function must be called at least once before using any other animation functions!
@@ -124,7 +124,7 @@ animation_finished(_track)
 Returns: `Bool`
 
 # animation_on_frame
-Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](animation_enter_frame) instead.
+Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) instead.
 
 ```gml
 animation_on_frame(_frame, _track = 0)
@@ -138,7 +138,7 @@ Returns: `Bool`
 
 # animation_enter_frame
 Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
-If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](animation_on_frame) instead.
+If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) instead.
 
 ```gml
 animation_on_frame(_frame, _track = 0)
