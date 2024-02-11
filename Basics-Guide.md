@@ -11,6 +11,7 @@
 
 ## Playing your object's animations with GM Animate
 You can get the same functionality as assigning a sprite to an object by adding two lines of code.
+
 In the create event:
 
 ```gml
@@ -23,7 +24,7 @@ animation_draw();
 ```
 
 > [!CAUTION]
-> Calling animation_play will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
+> Calling [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
 
 Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
 
@@ -32,9 +33,9 @@ anim.image_speed = 0.5;
 anim.image_angle = 90;
 ``` 
 
-"anim" is not part of the library - you can call that variable whatever you like! animation_play returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
+"anim" is not part of the library - you can call that variable whatever you like! [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
 
-All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call animation_play() again, or use animation_change(). 
+All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) again, or use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change). 
 - animation_play will reset everything about the animation, such as changed variables, effects, the queue, etc. 
 - animation_change will change the sprite and update relevant values like FPS without resetting things.
 
@@ -49,7 +50,7 @@ Effects can be applied to your animation with just one line of code!
 ```gml
 animation_effect_shake(30, 5);
 ```
-This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the effects page (//link here) for details on each effect.
+This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the [effects page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Effects) for details on each effect.
 
 ## Playing multiple animations on one object
 To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_play plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
@@ -64,21 +65,23 @@ Most functions in the library have a track argument to apply them to a specific 
 animation_effect_shake(30, 5, 1);
 animation_effect_hitstop(10, all);
 ```
-This would apply a shake effect to just track 1, and apply a hitstop effect to every track.
-Note: Tracks cannot be negative numbers or floats, and it's recommended to count up tracks from 0, such as having tracks 0, 1, 2, 3, etc. Doing something like having tracks 0 and 1000 will have a negative effect on performance.
+This would apply a [shake effect](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Effects#animation_effect_shake) to just track 1, and apply a [hitstop effect](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Effects#animation_effect_hitstop) to every track.
+
+> [!NOTE]
+> Tracks cannot be negative numbers or floats, and it's recommended to count up tracks from 0, such as having tracks 0, 1, 2, 3, etc. Doing something like having tracks 0 and 1000 will have a negative effect on performance.
 
 ## Using the animation queue
 The animation queue allows you to queue up multiple animations to play one after another automatically. If any sprites have been added to the queue, then the animation at the front of the queue will automatically play when the current animation has finished. 
-To queue an animation, use animation_queue_add:
+To queue an animation, use [animation_queue_add:](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue#animation_queue_add)
 ```gml
 animation_queue_add(//sprite to queue goes here!);
 ```
 That's it! The sprite you pass will automatically be swapped to whenever the current animation finishes. You can queue as many animations as you want. If multiple animations are queued, they will all play in sequence.
-Check out the queue page (//link here) for more info!
+Check out the [animation queue page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue) for more info!
 
 ## Handling collision
 Unlike GM's built in animation variables, changing the variables used by GM Animate do not affect the object's mask at all. In most cases, setting ``mask_index`` to something like your idle sprite is sufficient for setting up your mask. Since GM Animate does not change any of the object's own variables normally, you can manipulate the mask yourself in whatever way suits you.
-However, there is one function available if you need your mask to match the state of a currently playing animation:
+However, there is one function available if you need your mask to match the state of a currently playing animation, [animation_set_instance_mask:](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_instance_mask)
 ```gml
 animation_set_instance_mask(true, true);
 ``` 
@@ -90,18 +93,11 @@ animation_set_instance_mask(true, true);
 GM Animate also has a handful of other handy functions:
 
 ```gml
-var anim = animation_get(2);
-anim.image_xscale = -1;
-```
-
-animation_get allows you to retrieve an animation's struct so you can change it's variables. Useful if you opted not to store it in a variable when you first called animation_play.
-
-```gml
 if animation_finished() {
     state = idle;
 }
 ```
-animation_finished checks if an animation reached the end of it's final frame this step.
+[animation_finished](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_finished) checks if an animation reached the end of it's final frame this step.
 
 ```gml
 if animation_on_frame(6) {
@@ -109,7 +105,7 @@ if animation_on_frame(6) {
 }
 ```
 
-animation_on_frame checks if an animation is on the specified frame. It will return true every step that the animation is on that frame.
+[animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) checks if an animation is on the specified frame. It will return true every step that the animation is on that frame.
 
 ```gml
 if animation_enter_frame(10) {
@@ -117,6 +113,8 @@ if animation_enter_frame(10) {
 }
 ```
 
-animation_enter_frame is similar to animation_on_frame, but it will only return true on the first step that the animation hits the specified frame.
+[animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) is similar to animation_on_frame, but it will only return true on the first step that the animation hits the specified frame.
 
-There are also a variety of functions to pausing and unpausing your animations to go alongside your pause system. Check out the pausing page here! (//link goes here)
+For a full list of miscellaneous functions, check out the [animation control page!](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control)
+
+There are also a variety of functions to pausing and unpausing your animations to go alongside your pause system. Check out the [pausing page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing) for more info!
