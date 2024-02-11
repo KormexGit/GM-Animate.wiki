@@ -17,6 +17,9 @@ animation_play(_sprite, _loop = true, _track = 0)
 
 Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables)
 
+&nbsp;
+&nbsp;
+
 # animation_change
 Changes what sprite is used by an animation track, without resetting things like variables, effects, etc. A notable exception is image_speed, which will be reset to 1 if the previous animation had image_speed set to 0 as a result of having loop set to false. By default, image_index will also reset to 0, but you can pass -1 to the _starting_image_index argument to keep the image_index the previous animation was on.
 
@@ -35,6 +38,9 @@ animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 
 Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables)
 
+&nbsp;
+&nbsp;
+
 # animation_draw
 Draws an animation at the specified coordinates. Internally this is a draw_sprite_ext call, so you are free to call it in draw GUI or apply shaders to it like you would any other draw_sprite call. 
 You can pass `all` as the track argument to draw all tracks at once, though they will all be drawn at the same coordinates. They will draw in ascending track order, so track 0 will draw first, then track 1 on top of it, etc.
@@ -52,6 +58,9 @@ animation_draw(_x = x, _y = y, _track = 0)
 | _track | Real (Int) | (Optional) The track to draw. Accepts `all` |
 
 Returns: N/A (undefined)
+
+&nbsp;
+&nbsp;
 
 # animation_set_instance_mask
 Sets variables on the calling instance to make it's variables match that of the specified animation track. The exact variable changes are as follows:
@@ -74,6 +83,9 @@ animation_set_instance_mask(_use_scale = false, _use_angle = false, _track = 0)
 
 Returns: N/A (undefined)
 
+&nbsp;
+&nbsp;
+
 # animation_get
 Retrieves the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) for the specified track. If `all` is passed as the track argument, an array of all animation structs will be returned. Note that this returned array is just the `animations` array on the instance. This means you can also access animation structs for different tracks by accessing this array directly instead, eg. `animation_get(1)` could instead be `animations[1]`. 
 
@@ -89,8 +101,10 @@ animation_get(_track = 0)
 
 Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs (if `all` passed as track)
 
-# animation_exists
+&nbsp;
+&nbsp;
 
+# animation_exists
 Checks if an animation exists for the specified track. 
 ```gml
 animation_exists(_track = 0)
@@ -100,6 +114,9 @@ animation_exists(_track = 0)
 | _track | Real (Int) | (Optional) The track to check for |
 
 Returns: `Bool`
+
+&nbsp;
+&nbsp;
 
 # animation_delete
 Removes an animation track, deleting it entirely. This is useful if you added a new track for something like a temporary effect, and the effect is now finished and no longer needed. You can also pass `all` as the track argument to delete the animations on every track and start fresh.
@@ -112,6 +129,9 @@ animation_delete(_track)
 
 Returns: N/A (Undefined)
 
+&nbsp;
+&nbsp;
+
 # animation_finished
 Checks if the animation on the specified track finished this step. This will only return true on the single step that the animation first reaches it's end, and will not return true repeatedly if the animation is stopped on it's final frame.
 ```gml
@@ -122,6 +142,9 @@ animation_finished(_track)
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
+
+&nbsp;
+&nbsp;
 
 # animation_on_frame
 Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) instead.
@@ -135,6 +158,9 @@ animation_on_frame(_frame, _track = 0)
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
+
+&nbsp;
+&nbsp;
 
 # animation_enter_frame
 Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
