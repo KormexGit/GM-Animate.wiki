@@ -23,11 +23,14 @@ Just like when using GameMaker's default animation, you can change various built
 anim.image_speed = 0.5;
 anim.image_angle = 90;
 ``` 
-Note: "anim" is not part of the library - you can call that variable whatever you like!
+"anim" is not part of the library - you can call that variable whatever you like! animation_play returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
 
 All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call animation_play() again, or use animation_change(). 
 - animation_play will reset everything about the animation, such as changed variables, effects, the queue, etc. 
 - animation_change will change the sprite and update relevant values like FPS without resetting anything.
+
+> [!NOTE]
+> x and y are not present in the animation struct. To change the coordinates the animation appears at, change the x and y arguments sent to animation_draw instead.
 
 With that, you should be able to do everything GM's built in animation can do. Now for the fun stuff!
 
