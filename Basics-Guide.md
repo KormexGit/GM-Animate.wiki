@@ -23,7 +23,7 @@ animation_draw();
 ```
 
 > [!CAUTION]
-> Calling animation_play will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things.
+> Calling animation_play will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
 
 Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
 
@@ -36,7 +36,7 @@ anim.image_angle = 90;
 
 All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call animation_play() again, or use animation_change(). 
 - animation_play will reset everything about the animation, such as changed variables, effects, the queue, etc. 
-- animation_change will change the sprite and update relevant values like FPS without resetting anything.
+- animation_change will change the sprite and update relevant values like FPS without resetting things.
 
 > [!NOTE]
 > x and y are not present in the animation struct. To change the coordinates the animation appears at, change the x and y arguments sent to animation_draw instead.
