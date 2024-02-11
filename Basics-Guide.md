@@ -22,6 +22,9 @@ In the draw event:
 animation_draw();
 ```
 
+> [!CAUTION]
+> Calling animation_play will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things.
+
 Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
 
 ```
