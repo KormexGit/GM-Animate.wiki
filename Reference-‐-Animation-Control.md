@@ -72,6 +72,9 @@ Sets variables on the calling instance to make it's variables match that of the 
 > [!WARNING]
 > Unlike all other animation functions, this function **_will_** change built in variables on the instance itself, not just the animation's internal variables!
 
+> [!NOTE]
+> Changes to position, scale, and angle from effects are not applied to the mask.
+
 ```gml
 animation_set_instance_mask(_use_scale = false, _use_angle = false, _track = 0)
 ```
