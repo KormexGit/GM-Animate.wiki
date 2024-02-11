@@ -1,6 +1,4 @@
-# Animation Control
-
-## animation_play
+# animation_play
 ```gml
 animation_play(_sprite, _loop = true, _track = 0)
 ```
@@ -12,9 +10,7 @@ animation_play(_sprite, _loop = true, _track = 0)
 
 Returns: [Animation Struct](Animation-struct-and-changing-variables)
 
-
-
-## animation_change
+# animation_change
 ```gml
 animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 ```
