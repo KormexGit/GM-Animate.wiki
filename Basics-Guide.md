@@ -9,12 +9,12 @@
 ## Playing your object's animations with GM Animate
 You can get the same functionality as assigning a sprite to an object by adding two lines of code.
 In the create event:
-```
+```gml
 anim = animation_play(//your sprite here!);
 ```
 
 In the draw event:
-```
+```gml
 animation_draw();
 ```
 
@@ -36,21 +36,21 @@ With that, you should be able to do everything GM's built in animation can do. N
 
 ## Using effects
 Effects can be applied to your animation with just one line of code!
-```
+```gml
 animation_effect_shake(30, 5);
 ```
 This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the effects page (//link here) for details on each effect.
 
 ## Playing multiple animations on one object
 To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_play plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
-```
+```gml
 body_anim = animation_play(spr_idle, true, 0);
 weapon_anim = animation_play(spr_gun_idle, true, 1);
 effects_anim = animation_play(spr_muzzle_flash, false, 2);
 ``` 
 With this, the animations played on tracks 0, 1, and 2 will each animate independently, and you can change their variables separately as well.
 Most functions in the library have a track argument to apply them to a specific track. Some functions can also take ``all`` as the track to apply it to every active track at once.
-```
+```gml
 animation_effect_shake(30, 5, 1);
 animation_effect_hitstop(10, all);
 ```
@@ -60,7 +60,7 @@ Note: Tracks cannot be negative numbers or floats, and it's recommended to count
 ## Using the animation queue
 The animation queue allows you to queue up multiple animations to play one after another automatically. If any sprites have been added to the queue, then the animation at the front of the queue will automatically play when the current animation has finished. 
 To queue an animation, use animation_queue_add:
-```
+```gml
 animation_queue_add(//sprite to queue goes here!);
 ```
 That's it! The sprite you pass will automatically be swapped to whenever the current animation finishes. You can queue as many animations as you want. If multiple animations are queued, they will all play in sequence.
@@ -69,7 +69,7 @@ Check out the queue page (//link here) for more info!
 ## Handling collision
 Unlike GM's built in animation variables, changing the variables used by GM Animate do not affect the object's mask at all. In most cases, setting ``mask_index`` to something like your idle sprite is sufficient for setting up your mask. Since GM Animate does not change any of the object's own variables normally, you can manipulate the mask yourself in whatever way suits you.
 However, there is one function available if you need your mask to match the state of a currently playing animation:
-```
+```gml
 animation_set_instance_mask(true, true);
 ``` 
 > [!IMPORTANT]
@@ -78,27 +78,27 @@ animation_set_instance_mask(true, true);
 
 ## Other useful functions
 GM Animate also has a handful of other handy functions:
-```
+```gml
 var anim = animation_get(2);
 anim.image_xscale = -1;
 ```
 animation_get allows you to retrieve an animation's struct so you can change it's variables. Useful if you opted not to store it in a variable when you first called animation_play.
 
-```
+```gml
 if animation_finished() {
     state = idle;
 }
 ```
 animation_finished checks if an animation reached the end of it's final frame this step.
 
-```
+```gml
 if animation_on_frame(6) {
     part_particles_create(part_system, x, y, part_sparks, 5);
 }
 ```
 animation_on_frame checks if an animation is on the specified frame. It will return true every step that the animation is on that frame.
 
-```
+```gml
 if animation_enter_frame(10) {
     instance_create_layer(x, y, "Hitboxes", obj_hitbox);
 }
