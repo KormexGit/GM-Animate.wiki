@@ -1,7 +1,7 @@
 # Animation Struct
 animation_play (or animation_get, after animation_play has been called) will return the struct of data used for an animation. This struct contains all of that animation's variables as well as some private methods.
 
-## Built in variables that you can freely edit:
+## Built in variables that you can freely edit
 The following variables are the same as GM built ins, in both name and functionality:
 - image_index
 - image_speed
@@ -36,7 +36,7 @@ if hsp != 0 {
 ## (Not) Changing sprite_index
 sprite_index is present, but changing it directly will not update the framerate of the animation to the new sprite, so it is not recommended to change it. Instead, animation_play can be called again to swap to a different animation, but this creates a new animation struct and thus will reset any active effects, the animation queue, and changes you made to editable variables. Use animation_change instead if you want to change which sprite is used without creating a new struct and resetting things.
 
-## Additional variables that you are free to edit:
+## Additional variables that you are free to edit
 - loop
 > boolean, determines if the animation loops or not. Can also be accessed with animation_get_looping and animation_set_looping.
 
