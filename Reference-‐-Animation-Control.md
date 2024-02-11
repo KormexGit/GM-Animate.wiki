@@ -1,6 +1,11 @@
 This section has all the basic and miscellaneous functions that aren't tied to any specific system.
 
 # animation_play
+Plays an animation by creating a new [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) and adding it to the `animations` array on the calling instance. The array index used will be the same as the track used. If animation_play is called again for a track it was already previously called for, the existing animation struct will be overwritten, meaning all variable changes, effects, etc. will be reset. This is useful if you want to change a track to a new sprite without carrying anything from before over. If you want to just change the sprite without resetting things, use [animation_change](animation_change) instead.
+
+> [!IMPORTANT]
+> This function must be called at least once before using any other animation functions!
+
 ```gml
 animation_play(_sprite, _loop = true, _track = 0)
 ```
@@ -10,9 +15,14 @@ animation_play(_sprite, _loop = true, _track = 0)
 | _loop | Boolean | (Optional) Whether the animation should loop or not when it finishes |
 | _track | Real (Int) | (Optional) The track to play the animation on |
 
-Returns: [Animation Struct](Animation-struct-and-variables)
+Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables)
 
 # animation_change
+Changes what sprite is used by an animation track, without resetting things like variables, effects, etc. A notable exception is image_speed, which will be reset to 1 if the previous animation had image_speed set to 0 as a result of having loop set to false. By default, image_index will also reset to 0, but you can pass -1 to the _starting_image_index argument to keep the image_index the previous animation was on.
+
+> [!NOTE]
+> While this function won't reset effects or the queue, animation events **_will_** be reset
+
 ```gml
 animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 ```
@@ -23,9 +33,15 @@ animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 | _loop | Boolean | (Optional) Whether the animation should loop or not when it finishes |
 | _track | Real (Int) | (Optional) The track to change the animation of |
 
-Returns: [Animation Struct](Animation-struct-and-variables)
+Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables)
 
 # animation_draw
+Draws an animation at the specified coordinates. Internally this is a draw_sprite_ext call, so you are free to call it in draw GUI or apply shaders to it like you would any other draw_sprite call. 
+You can pass `all` as the track argument to draw all tracks at once, though they will all be drawn at the same coordinates. They will draw in ascending track order, so track 0 will draw first, then track 1 on top of it, etc.
+
+> [!IMPORTANT]
+> This function must be called at least once for your animation to be visible!
+
 ```gml
 animation_draw(_x = x, _y = y, _track = 0)
 ```
@@ -38,6 +54,15 @@ animation_draw(_x = x, _y = y, _track = 0)
 Returns: N/A (undefined)
 
 # animation_set_instance_mask
+Sets variables on the calling instance to make it's variables match that of the specified animation track. The exact variable changes are as follows:
+- mask_index will be set to the sprite_index of the animation track
+- image_index will be set to match the animation track (so that precise per frame masks will work)
+- if `true` is passed for _use_scale, image_xscale and image_yscale will be set to match the animation track
+- if `true` is passed for _use_angle, image_angle will be set to match the animation track
+
+> [!WARNING]
+> Unlike all other animation functions, this function **_will_** change built in variables on the instance itself, not just the animation's internal variables!
+
 ```gml
 animation_set_instance_mask(_use_scale = false, _use_angle = false, _track = 0)
 ```
@@ -50,6 +75,7 @@ animation_set_instance_mask(_use_scale = false, _use_angle = false, _track = 0)
 Returns: N/A (undefined)
 
 # animation_get
+Retrieves the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) for the specified track. If `all` is passed as the track argument, an array of all animation structs will be returned. Note that this returned array is just the `animations` array on the instance. This means you can also access animation structs for different tracks by accessing this array directly instead, eg. `animation_get(1)` could instead be `animations[1]`. While you can change the variables listed as free to edit on the animation struct page, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
 ```gml
 animation_get(_track = 0)
 ```
@@ -57,4 +83,57 @@ animation_get(_track = 0)
 | --- | --- | --- |
 | _track | Real (Int) | (Optional) The track to get. Accepts `all` |
 
-Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs
+Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs (if `all` passed as track)
+
+# animation_exists
+Checks if an animation struct exists for the specified track. 
+```gml
+animation_exists(_track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check for |
+
+Returns: `Bool`
+
+# animation_delete
+```gml
+animation_delete(_track)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to delete |
+
+Returns: N/A (Undefined)
+
+# animation_finished
+```gml
+animation_finished(_track)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+# animation_on_frame
+```gml
+animation_on_frame(_frame, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _frame | Real | (Optional) The frame to check |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+# animation_enter_frame
+```gml
+animation_on_frame(_frame, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _frame | Real | (Optional) The frame to check |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
