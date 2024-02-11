@@ -10,6 +10,8 @@ Some effects use animation curves. There are a handful of animation curves inclu
 - The final point should have an h of 1 and v of 0
 - To keep scale values consistent, try to keep v for the middle points between 1 and -1, with the biggest curve hitting exactly -1 and/or 1
 
+Bezier style curves are recommended!
+
 ![image](https://github.com/KormexGit/GM-Animate/assets/100942509/7d1b8072-6476-4629-9863-68dfa0714570)
 
 List of included animation curve names:
