@@ -75,7 +75,11 @@ animation_set_instance_mask(_use_scale = false, _use_angle = false, _track = 0)
 Returns: N/A (undefined)
 
 # animation_get
-Retrieves the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) for the specified track. If `all` is passed as the track argument, an array of all animation structs will be returned. Note that this returned array is just the `animations` array on the instance. This means you can also access animation structs for different tracks by accessing this array directly instead, eg. `animation_get(1)` could instead be `animations[1]`. While you can change the variables listed as free to edit on the animation struct page, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
+Retrieves the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) for the specified track. If `all` is passed as the track argument, an array of all animation structs will be returned. Note that this returned array is just the `animations` array on the instance. This means you can also access animation structs for different tracks by accessing this array directly instead, eg. `animation_get(1)` could instead be `animations[1]`. 
+
+> [!CAUTION]
+> While you can change the variables listed as free to edit on the animation struct page, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
+
 ```gml
 animation_get(_track = 0)
 ```
@@ -86,7 +90,8 @@ animation_get(_track = 0)
 Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs (if `all` passed as track)
 
 # animation_exists
-Checks if an animation struct exists for the specified track. 
+
+Checks if an animation exists for the specified track. 
 ```gml
 animation_exists(_track = 0)
 ```
@@ -97,6 +102,7 @@ animation_exists(_track = 0)
 Returns: `Bool`
 
 # animation_delete
+Removes an animation track, deleting it entirely. This is useful if you added a new track for something like a temporary effect, and the effect is now finished and no longer needed. You can also pass `all` as the track argument to delete the animations on every track and start fresh.
 ```gml
 animation_delete(_track)
 ```
@@ -107,6 +113,7 @@ animation_delete(_track)
 Returns: N/A (Undefined)
 
 # animation_finished
+Checks if the animation on the specified track finished this step. This will only return true on the single step that the animation first reaches it's end, and will not return true repeatedly if the animation is stopped on it's final frame.
 ```gml
 animation_finished(_track)
 ```
@@ -117,6 +124,8 @@ animation_finished(_track)
 Returns: `Bool`
 
 # animation_on_frame
+Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](animation_enter_frame) instead.
+
 ```gml
 animation_on_frame(_frame, _track = 0)
 ```
@@ -128,6 +137,9 @@ animation_on_frame(_frame, _track = 0)
 Returns: `Bool`
 
 # animation_enter_frame
+Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
+If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](animation_on_frame) instead.
+
 ```gml
 animation_on_frame(_frame, _track = 0)
 ```
