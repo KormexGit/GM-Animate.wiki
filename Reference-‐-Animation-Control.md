@@ -10,7 +10,7 @@ animation_play(_sprite, _loop = true, _track = 0)
 | _loop | Boolean | (Optional) Whether the animation should loop or not when it finishes |
 | _track | Real (Int) | (Optional) The track to play the animation on |
 
-Returns: [Animation Struct](Animation-struct-and-changing-variables)
+Returns: [Animation Struct](Animation-struct-and-variables)
 
 # animation_change
 ```gml
@@ -23,7 +23,7 @@ animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 | _loop | Boolean | (Optional) Whether the animation should loop or not when it finishes |
 | _track | Real (Int) | (Optional) The track to change the animation of |
 
-Returns: [Animation Struct](Animation-struct-and-changing-variables)
+Returns: [Animation Struct](Animation-struct-and-variables)
 
 # animation_draw
 ```gml
@@ -57,4 +57,4 @@ animation_get(_track = 0)
 | --- | --- | --- |
 | _track | Real (Int) | (Optional) The track to get. Accepts `all` |
 
-Returns: [Animation Struct](Animation-struct-and-changing-variables) or array of animation structs
+Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs
