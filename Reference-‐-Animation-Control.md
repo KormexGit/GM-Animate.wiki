@@ -1,3 +1,5 @@
+This section has all the basic and miscellaneous functions that aren't tied to any specific system.
+
 # animation_play
 ```gml
 animation_play(_sprite, _loop = true, _track = 0)
