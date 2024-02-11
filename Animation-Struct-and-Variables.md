@@ -13,19 +13,26 @@ The following variables are the same as GM built ins, in both name and functiona
 > [!NOTE]
 > x and y are not present in the struct. The position of the animation is set in the arguments for animation_draw.
 
-Example of changing variables, both by storing the animation up front and by using animation_get later:
-```
+There are three main ways to access the animation struct to edit it's variables:
+- Store it from the return of [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play).
+- Retrieve it using [animation_get](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_get).
+- Access the `animations` array on the object directly. This array is created when animation_play is called for the first time. Each index in the array contains the animation struct for a different track.
+
+Example of changing variables, with all three methods of accessing the animation struct:
+```gml
 //Create event
 anim_main = animation_play(spr_idle);
-anim_main.image_speed = 0.5;
 animation_play(spr_weapon, true, 1);
 
 //Step event
 if hsp != 0 {
   animation_change(spr_walk);
   anim_main.image_xscale = sign(hsp);
-  var weapon = animation_get(1);
-  weapon.image_xscale = anim_main.image_xscale;
+}
+
+if shoot {
+  var muzzle_flash = animation_play(spr_muzzle_flash, false, 2);
+  muzzle_flash.image_angle = animations[1].image_angle; //animations[1] is the the animation struct for spr_weapon started in the create event
 }
 ```
 
@@ -43,4 +50,4 @@ sprite_index is present, but changing it directly will not update the framerate 
     - boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with animation_get_pause, animation_set_pause, and animation_set_pause_all.
 
 > [!NOTE]
-> Pausing is different from the hitstop effect. Pausing will pause everything, including effects, while hitstop only stops the animation itself and effects continue updating.
+> Pausing is different from the hitstop effect. Pausing will pause everything, including effects, while hitstop only stops the animation itself while effects continue to update.
