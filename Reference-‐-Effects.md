@@ -1,5 +1,8 @@
 All effects can be added with just a single line of code! The effect will progress automatically, and you can run as many effects as you want at once (you can even stack the same effect multiple times!)
 
+> [!IMPORTANT]
+> Effects to not affect the animation's editable variables like image_xscale, image_speed, etc. They instead use their own private offset variables.
+
 # Animation Curves for Effects
 Some effects use animation curves. There are a handful of animation curves included in the Animation Curves folder, but you can also make your own. If you do so, follow this format:
 - Two channels, one called `x` and one called `y`
@@ -18,6 +21,7 @@ List of included animation curve names:
 &nbsp;
 
 # animation_effect_squash_and_strech
+Applies a squash and stretch effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables.
 
 ```gml
 animation_effect_squash_and_strech(_duration, _scale, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
@@ -36,6 +40,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_shake
+Applies a shake effect to the specified track. This looks similar to a screenshake, but only applied to a single sprite.
 
 ```gml
 animation_effect_shake(_duration, _intensity, _track = 0)
@@ -52,6 +57,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_hitstop
+Applies a hitstop effect to the specified track. This will stop the animation from progressing for the specified number of frames.
 
 > [!NOTE]
 > The hitstop effect is different from pausing. Pausing will pause everything, including effects, while hitstop only stops the animation itself and effects will continue to update.
