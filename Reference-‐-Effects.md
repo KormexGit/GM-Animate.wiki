@@ -25,6 +25,8 @@ List of included animation curve names:
 # animation_effect_squash_and_strech
 Applies a squash and stretch effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables.
 
+https://github.com/KormexGit/GM-Animate/assets/100942509/443d0e94-4350-4e88-8038-926b902e25bf
+
 ```gml
 animation_effect_squash_and_strech(_duration, _scale, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
 ```
@@ -43,6 +45,8 @@ Returns: N/A (Undefined)
 
 # animation_effect_shake
 Applies a shake effect to the specified track. This looks similar to a screenshake, but only applied to a single sprite.
+
+https://github.com/KormexGit/GM-Animate/assets/100942509/68742d8b-b15d-49f7-8510-847539fb9842
 
 ```gml
 animation_effect_shake(_duration, _intensity, _track = 0)
