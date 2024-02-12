@@ -23,9 +23,6 @@ Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animati
 # animation_change
 Changes what sprite is used by an animation track, without resetting things like variables, effects, etc. A notable exception is image_speed, which will be reset to 1 if the previous animation had image_speed set to 0 as a result of having loop set to false. By default, image_index will also reset to 0, but you can pass -1 to the _starting_image_index argument to keep the image_index the previous animation was on.
 
-> [!NOTE]
-> While this function won't reset effects or the queue, animation events **_will_** be reset
-
 ```gml
 animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 ```
