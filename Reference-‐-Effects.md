@@ -22,13 +22,13 @@ List of included animation curve names:
 &nbsp;
 &nbsp;
 
-# animation_effect_squash_and_strech
+# animation_effect_squash_and_stretch
 Applies a squash and stretch effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables.
 
 https://github.com/KormexGit/GM-Animate/assets/100942509/b448f5da-5f87-4d3a-8971-34492160754d
 
 ```gml
-animation_effect_squash_and_strech(_duration, _scale, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+animation_effect_squash_and_stretch(_duration, _scale, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -42,6 +42,55 @@ Returns: N/A (Undefined)
 
 &nbsp;
 &nbsp;
+
+# animation_effect_sway
+Applies a sway effect based on an animation curve to the specified track. This works by altering the image_angle the sprite is drawn with, without altering the actual image_angle variables. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
+
+You can optionally add an offset to the x and y that the rotation uses as it's origin. For example, a 50x50 sprite with a centered origin could be given an offset of 0, 25 to make it rotate from the bottom of the sprite instead of the center. This is purely visual and does not affect the actual origin of the sprite at all.
+
+```gml
+animation_effect_sway(_duration, _range, _x_offset = 0, _y_offset = 0, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _duration | Real | How long the squash and stretch should last, measured in game frames |
+| _range | Real | The size of the largest rotation of the sway, measured in degrees |
+| _x_offset | Real | (Optional) How much to offset the x origin of the rotation |
+| _y_offset | Real | (Optional) How much to offset the y origin of the rotation |
+| _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
+| _reverse_xy | Bool | (Optional) If true, uses the y channel of the animation curve instead of the x channel |
+| _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
+
+Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
+# animation_effect_oscillate
+Applies an oscillate effect based on an animation curve to the specified track. This works by applying an offset to the x and y the sprite is drawn at. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
+
+By default the animation will oscillate up and down, but you can use the `_direction` argument to make it oscillate at any angle you want.
+
+You can optionally loop this effect to get similar results to applying a sine wave to an object's y coordinate, but with an animation curve.
+
+```gml
+animation_effect_oscillate(_duration, _range, _direction = 90, _loop = false, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _duration | Real | How long the squash and stretch should last, measured in game frames |
+| _range | Real | The size of the largest rotation of the sway, measured in degrees |
+| _direction | Real | (Optional) What direction the oscillation should go |
+| _loop | Bool | (Optional) Whether to loop the effect or not |
+| _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
+| _reverse_xy | Bool | (Optional) If true, uses the y channel of the animation curve instead of the x channel |
+| _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
+
+Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
 
 # animation_effect_shake
 Applies a shake effect to the specified track. This looks similar to a screenshake, but only applied to a single sprite.
