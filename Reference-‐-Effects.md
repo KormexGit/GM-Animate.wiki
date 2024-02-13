@@ -145,7 +145,7 @@ animation_effect_get_count(_effect_name, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _effect_name | String | A string of the name of the effect to check for. Effect names: "shake", "squash_and_stretch", "hitstop" |
+| _effect_name | String | A string of the name of the effect to check for. Effect names: "shake", "squash_and_stretch", "sway", "oscillate", "hitstop" |
 | _track | Real (Int) | (Optional) The track to check. Pass `all` to count up the total effects on every track |
 
 Returns: Real
@@ -160,7 +160,7 @@ animation_effect_cancel(_effect_name, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _effect_name | String | A string of the name of the effect to cancel. Effect names: "shake", "squash_and_stretch", "hitstop" |
+| _effect_name | String | A string of the name of the effect to cancel. Effect names: "shake", "squash_and_stretch", "sway", "oscillate", "hitstop" |
 | _track | Real (Int) | (Optional) The track to check. Pass `all` to cancel the effect on every track |
 
 Returns: N/A (Undefined)
