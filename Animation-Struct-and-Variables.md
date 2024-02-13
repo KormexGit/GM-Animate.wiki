@@ -1,4 +1,4 @@
-animation_play (or animation_get, after animation_play has been called) will return the struct of data used for an animation. This struct contains all of that animation's variables as well as some private methods.
+animation_start (or animation_get, after animation_start has been called) will return the struct of data used for an animation. This struct contains all of that animation's variables as well as some private methods.
 
 # Built in variables that you can freely edit
 The following variables are the same as GM built ins, in both name and functionality:
@@ -14,15 +14,15 @@ The following variables are the same as GM built ins, in both name and functiona
 > x and y are not present in the struct. The position of the animation is set in the arguments for animation_draw.
 
 There are three main ways to access the animation struct to edit it's variables:
-- Store it from the return of [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play).
+- Store it from the return of [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start).
 - Retrieve it using [animation_get](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_get).
-- Access the `animations` array on the object directly. This array is created when animation_play is called for the first time. Each index in the array contains the animation struct for a different track.
+- Access the `animations` array on the object directly. This array is created when animation_start is called for the first time. Each index in the array contains the animation struct for a different track.
 
 Example of changing variables, with all three methods of accessing the animation struct:
 ```gml
 //Create event
-anim_main = animation_play(spr_idle);
-animation_play(spr_weapon, true, 1);
+anim_main = animation_start(spr_idle);
+animation_start(spr_weapon, true, 1);
 
 //Step event
 if hsp != 0 {
@@ -31,7 +31,7 @@ if hsp != 0 {
 }
 
 if shoot {
-  var muzzle_flash = animation_play(spr_muzzle_flash, false, 2);
+  var muzzle_flash = animation_start(spr_muzzle_flash, false, 2);
   muzzle_flash.image_angle = animations[1].image_angle; //animations[1] is the the animation struct for spr_weapon started in the create event
 }
 ```
@@ -40,7 +40,7 @@ if shoot {
 > image_xscale, image_yscale, and image_angle will not affect the object's collision mask unless you use animation_set_instance_mask.
 
 # (Not) Changing sprite_index
-sprite_index is present, but changing it directly will not update the framerate of the animation to the new sprite, so it is not recommended to change it. Instead, animation_play can be called again to swap to a different animation, but this creates a new animation struct and thus will reset any active effects, the animation queue, and changes you made to editable variables. Use animation_change instead if you want to change which sprite is used without creating a new struct and resetting things.
+sprite_index is present, but changing it directly will not update the frame rate of the animation to the new sprite, so it is not recommended to change it. Instead, animation_start can be called again to swap to a different animation, but this creates a new animation struct and thus will reset any active effects, the animation queue, and changes you made to editable variables. Use animation_change instead if you want to change which sprite is used without creating a new struct and resetting things.
 
 # Additional variables that you are free to edit
 - loop
