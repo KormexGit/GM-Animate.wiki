@@ -1,13 +1,13 @@
 This section has all the basic and miscellaneous functions that aren't tied to any specific system.
 
-# animation_play
-Plays an animation by creating a new [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) and adding it to the `animations` array on the calling instance. The array index used will be the same as the track used. If animation_play is called again for a track it was already previously called for, the existing animation struct will be overwritten, meaning all variable changes, effects, etc. will be reset. This is useful if you want to change a track to a new sprite without carrying anything from before over. If you want to just change the sprite without resetting things, use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change) instead.
+# animation_start
+Plays an animation by creating a new [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) and adding it to the `animations` array on the calling instance. The array index used will be the same as the track used. If animation_start is called again for a track it was already previously called for, the existing animation struct will be overwritten, meaning all variable changes, effects, etc. will be reset. This is useful if you want to change a track to a new sprite without carrying anything from before over. If you want to just change the sprite without resetting things, use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change) instead.
 
 > [!IMPORTANT]
 > This function must be called at least once before using any other animation functions!
 
 ```gml
-animation_play(_sprite, _loop = true, _track = 0)
+animation_start(_sprite, _loop = true, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
