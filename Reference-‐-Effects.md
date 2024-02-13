@@ -17,7 +17,15 @@ Bezier style curves are recommended!
 List of included animation curve names:
 - animation_curve_bounce_once
 - animation_curve_bounce_twice
-(more coming soon!)
+- animation_curve_bounce_thrice
+- animation_curve_bounce_a_lot
+- animation_curve_wave
+- animation_curve_one_way_start
+- animation_curve_one_way_middle
+- animation_curve_one_way_end
+- animation_curve_snap_start
+- animation_curve_snap_middle
+- animation_curve_snap_end
 
 &nbsp;
 &nbsp;
