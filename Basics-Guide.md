@@ -15,7 +15,7 @@ You can get the same functionality as assigning a sprite to an object by adding 
 In the create event:
 
 ```gml
-anim = animation_play(spr_idle);
+anim = animation_start(spr_idle);
 ```
 
 In the draw event:
@@ -24,7 +24,7 @@ animation_draw();
 ```
 
 > [!CAUTION]
-> Calling [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
+> Calling [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
 
 Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
 
@@ -33,10 +33,10 @@ anim.image_speed = 0.5;
 anim.image_angle = 90;
 ``` 
 
-"anim" is not part of the library - you can call that variable whatever you like! [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
+"anim" is not part of the library - you can call that variable whatever you like! [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
 
-All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call [animation_play](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_play) again, or use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change). 
-- animation_play will reset everything about the animation, such as changed variables, effects, the queue, etc. 
+All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) again, or use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change). 
+- animation_start will reset everything about the animation, such as changed variables, effects, the queue, etc. 
 - animation_change will change the sprite and update relevant values like FPS without resetting things.
 
 > [!NOTE]
@@ -53,11 +53,11 @@ animation_effect_shake(30, 5);
 This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the [effects page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Effects) for details on each effect.
 
 ## Playing multiple animations on one object
-To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_play plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
+To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_start plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
 ```gml
-body_anim = animation_play(spr_idle, true, 0);
-weapon_anim = animation_play(spr_gun_idle, true, 1);
-effects_anim = animation_play(spr_muzzle_flash, false, 2);
+body_anim = animation_start(spr_idle, true, 0);
+weapon_anim = animation_start(spr_gun_idle, true, 1);
+effects_anim = animation_start(spr_muzzle_flash, false, 2);
 ``` 
 With this, the animations played on tracks 0, 1, and 2 will each animate independently, and you can change their variables separately as well.
 Most functions in the library have a track argument to apply them to a specific track. Some functions can also take ``all`` as the track to apply it to every active track at once.
