@@ -23,10 +23,7 @@ In the draw event:
 animation_draw();
 ```
 
-> [!CAUTION]
-> Calling [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
-
-Just like when using GameMaker's default animation, you can change various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
+Just like when using GameMaker's default animation, you can edit various built in variables to change how the sprite looks. Using the example above, you can access the animation's variables with the ``anim`` variable, like so:
 
 ```
 anim.image_speed = 0.5;
@@ -35,14 +32,22 @@ anim.image_angle = 90;
 
 "anim" is not part of the library - you can call that variable whatever you like! [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) returns a struct that contains everything related to that animation, so that's what you're storing in the variable.
 
-All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated. To change the sprite, you can either call [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) again, or use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change). 
+All of GM's built in image_* variables are included, with the same names. sprite_index is also present, but if you change sprite_index directly, the animation's number of frames and FPS won't get updated and it may not animate properly. To change the sprite, you can either call [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) again, or use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change). 
 - animation_start will reset everything about the animation, such as changed variables, effects, the queue, etc. 
 - animation_change will change the sprite and update relevant values like FPS without resetting things.
+
+In most cases, animation_change will be the right choice!
+
+> [!CAUTION]
+> Calling [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) will create a new variable on your object called `animations`. Make sure you don't use this variable name for other things. While you can change the variables listed as free to edit on the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) page in the manner shown below, you should **_not_** set one of the array indexes to anything or directly modify the array in any other way! Doing so will likely make everything explode.
 
 > [!NOTE]
 > x and y are not present in the animation struct. To change the coordinates the animation appears at, change the x and y arguments sent to animation_draw instead.
 
 With that, you should be able to do everything GM's built in animation can do. Now for the fun stuff!
+
+&nbsp;
+&nbsp;
 
 ## Using effects
 Effects can be applied to your animation with just one line of code!
@@ -51,6 +56,9 @@ Effects can be applied to your animation with just one line of code!
 animation_effect_shake(30, 5);
 ```
 This would make the animation shake for 30 frames. You can have as many effects active at once as you like, including stacking the same effect multiple times! Check out the [effects page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Effects) for details on each effect.
+
+&nbsp;
+&nbsp;
 
 ## Playing multiple animations on one object
 To animate multiple sprites on a single object, you don't actually need any new functions! By using the tracks feature, you can play and manipulate as many animations as you want, using the same functions you'd use if you only have a single animation. Each track is a number, and by default animation_start plays the animation on track 0. You can use a different number for the ``_track`` argument to create a new track:
@@ -70,6 +78,9 @@ This would apply a [shake effect](https://github.com/KormexGit/GM-Animate/wiki/R
 > [!NOTE]
 > Tracks cannot be negative numbers or floats, and it's recommended to count up tracks from 0, such as having tracks 0, 1, 2, 3, etc. Doing something like having tracks 0 and 1000 will have a negative effect on performance.
 
+&nbsp;
+&nbsp;
+
 ## Using the animation queue
 The animation queue allows you to queue up multiple animations to play one after another automatically. If any sprites have been added to the queue, then the animation at the front of the queue will automatically play when the current animation has finished. 
 To queue an animation, use [animation_queue_add:](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue#animation_queue_add)
@@ -78,6 +89,9 @@ animation_queue_add(//sprite to queue goes here!);
 ```
 That's it! The sprite you pass will automatically be swapped to whenever the current animation finishes. You can queue as many animations as you want. If multiple animations are queued, they will all play in sequence.
 Check out the [animation queue page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue) for more info!
+
+&nbsp;
+&nbsp;
 
 ## Handling collision
 Unlike GM's built in animation variables, changing the variables used by GM Animate do not affect the object's mask at all. In most cases, setting ``mask_index`` to something like your idle sprite is sufficient for setting up your mask. Since GM Animate does not change any of the object's own variables normally, you can manipulate the mask yourself in whatever way suits you.
@@ -88,6 +102,8 @@ animation_set_instance_mask(true, true);
 > [!IMPORTANT]
 > Using this function WILL change the object's variables, such as mask_index and image_index, as these are the only way to manipulate the object's mask. If you pass ``true`` for ``_use_scale`` and ``_use_angle``, then the object's image_xscale, image_yscale, and image_angle will also change.
 
+&nbsp;
+&nbsp;
 
 ## Other useful functions
 GM Animate also has a handful of other handy functions:
