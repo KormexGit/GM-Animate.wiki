@@ -13,17 +13,17 @@ For reference on what different functions do, check out the following pages:
 [Animation Queue:](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue) Information about the animation queue and all functions related to it.
 
 
-## Some general notes about GM Animate
+## Important general info about GM Animate
 
-LTS is supported! Also works for any monthly version 2022.0 or later. 
+- LTS is supported! Also works for any monthly version 2022.0 or later. 
 
-GM Animate doesn't interfere with GameMaker's built in assigned sprite animation (unless you use [animation_set_instance_mask](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_instance_mask)), so you can continue using built in animation and only use GM Animate when you need one of it's features.
+- GM Animate doesn't interfere with GameMaker's built in assigned sprite animation (unless you use [animation_set_instance_mask](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_instance_mask)), so you can continue using built in animation and only use GM Animate when you need one of it's features.
 
-Does **NOT** support having copy on write for arrays enabled, make sure it's disabled to avoid problems.
+- Does **NOT** support having copy on write for arrays enabled, make sure it's disabled to avoid problems.
 
-If a function is prefixed with two underscores `__animation_`, it's a private function and should not be used. Any function that is prefixed with just `animation_` is a public function and is free to use.
+- If a function is prefixed with two underscores `__animation_`, it's a private function and should not be used. Any function that is prefixed with just `animation_` is a public function and is free to use.
 
-Animations are updated via a global time source, which runs in between begin step and end step. This is unchangeable time source behavior, so if you need to do something prior to animations being updated in the current step, you should run that code in begin step.
+- Animations are updated via a global time source, which runs in between begin step and end step. This is unchangeable time source behavior, so if you need to do something prior to animations being updated in the current step, you should run that code in begin step.
 
 ## Adding GM Animate to your project
 1. [Download the newest .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
