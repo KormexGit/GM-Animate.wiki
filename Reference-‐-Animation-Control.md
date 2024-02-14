@@ -86,6 +86,53 @@ Returns: N/A (undefined)
 &nbsp;
 &nbsp;
 
+# animation_finished
+Checks if the animation on the specified track finished this step. This will only return true on the single step that the animation first reaches it's end, and will not return true repeatedly if the animation is stopped on it's final frame.
+```gml
+animation_finished(_track)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+&nbsp;
+&nbsp;
+
+# animation_on_frame
+Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) instead.
+
+```gml
+animation_on_frame(_frame, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _frame | Real | (Optional) The frame to check |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+&nbsp;
+&nbsp;
+
+# animation_enter_frame
+Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
+If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) instead.
+
+```gml
+animation_on_frame(_frame, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _frame | Real | (Optional) The frame to check |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+&nbsp;
+&nbsp;
+
 # animation_get
 Retrieves the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) for the specified track. If `all` is passed as the track argument, an array of all animation structs will be returned. Note that this returned array is just the `animations` array on the instance. This means you can also access animation structs for different tracks by accessing this array directly instead, eg. `animation_get(1)` could instead be `animations[1]`. 
 
@@ -132,46 +179,3 @@ Returns: N/A (Undefined)
 &nbsp;
 &nbsp;
 
-# animation_finished
-Checks if the animation on the specified track finished this step. This will only return true on the single step that the animation first reaches it's end, and will not return true repeatedly if the animation is stopped on it's final frame.
-```gml
-animation_finished(_track)
-```
-| Argument | Type | Description |
-| --- | --- | --- |
-| _track | Real (Int) | (Optional) The track to check |
-
-Returns: `Bool`
-
-&nbsp;
-&nbsp;
-
-# animation_on_frame
-Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) instead.
-
-```gml
-animation_on_frame(_frame, _track = 0)
-```
-| Argument | Type | Description |
-| --- | --- | --- |
-| _frame | Real | (Optional) The frame to check |
-| _track | Real (Int) | (Optional) The track to check |
-
-Returns: `Bool`
-
-&nbsp;
-&nbsp;
-
-# animation_enter_frame
-Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
-If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) instead.
-
-```gml
-animation_on_frame(_frame, _track = 0)
-```
-| Argument | Type | Description |
-| --- | --- | --- |
-| _frame | Real | (Optional) The frame to check |
-| _track | Real (Int) | (Optional) The track to check |
-
-Returns: `Bool`
