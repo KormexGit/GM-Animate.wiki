@@ -10,7 +10,7 @@ animation_set_global_pause(_pause)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _pause | Boolean | Whether the pause (true) or unpause (false) |
+| _pause | Boolean | Whether to pause (true) or unpause (false) |
 
 Returns: N/A (Undefined)
 
@@ -41,7 +41,7 @@ animation_set_pause(_pause, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _pause | Boolean | Whether the pause (true) or unpause (false) |
+| _pause | Boolean | Whether to pause (true) or unpause (false) |
 | _track | Real (Int) | (Optional) The track to set pausing for. Pass `all` to pause all tracks at once |
 
 Returns: N/A (Undefined)
@@ -71,6 +71,6 @@ animation_set_pause_all(_pause)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _pause | Boolean | Whether the pause (true) or unpause (false) |
+| _pause | Boolean | Whether to pause (true) or unpause (false) |
 
 Returns: N/A (Undefined)
