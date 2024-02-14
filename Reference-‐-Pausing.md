@@ -64,7 +64,7 @@ Returns: N/A (Undefined)
 
 # animation_set_pause_all
 
-Sets the pause state for _every currently active animation in the game._ This is not specific to the calling instance, it will set the pause state for every existing animation on a global scale. This is useful over [animation_set_global_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_animation_set_global_pause) because it only pauses active animations, and animations started afterwards (such as menu animations) will still run.
+Sets the pause state for _every currently active animation in the game._ This is not specific to the calling instance, it will set the pause state for every existing animation on a global scale. This is useful over [animation_set_global_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_global_pause) because it only pauses active animations, and animations started afterwards (such as menu animations) will still run.
 
 ```gml
 animation_set_pause_all(_pause)
