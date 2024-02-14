@@ -36,12 +36,13 @@ Applies a squash and stretch effect based on an animation curve to the specified
 https://github.com/KormexGit/GM-Animate/assets/100942509/b448f5da-5f87-4d3a-8971-34492160754d
 
 ```gml
-animation_effect_squash_and_stretch(_duration, _scale, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+animation_effect_squash_and_stretch(_duration, _scale, _loop, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
 | _duration | Real | How long the squash and stretch should last, measured in game frames |
 | _scale | Real | How big the squash and stretch should be, measured as a percent. Should typically be a value between 0.1 and 0.9 |
+| _loop | Bool | (Optional) Whether the effect should loop or not |
 | _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
 | _reverse_xy | Bool | (Optional) If true, swaps the x and y channels of the animation curve to make things squash the other way |
 | _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
@@ -65,6 +66,7 @@ animation_effect_sway(_duration, _range, _x_offset = 0, _y_offset = 0, _curve = 
 | _range | Real | The size of the largest rotation of the sway, measured in degrees |
 | _x_offset | Real | (Optional) How much to offset the x origin of the rotation |
 | _y_offset | Real | (Optional) How much to offset the y origin of the rotation |
+| _loop | Bool | (Optional) Whether the effect should loop or not |
 | _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
 | _reverse_xy | Bool | (Optional) If true, uses the y channel of the animation curve instead of the x channel |
 | _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
