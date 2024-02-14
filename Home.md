@@ -25,6 +25,8 @@ For reference on what different functions do, check out the following pages:
 
 - Animations are updated via a global time source, which runs in between begin step and step. This is an unchangeable time source behavior, so if you need to do something prior to animations being updated in the current step, you should run that code in begin step.
 
+- Calling [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) on an object will create a variable called `animations`, which is an array that will hold all of the animation data for that object. Make sure you do not use `animations` for anything else, and do not edit the contents of the array directly.
+
 ## Adding GM Animate to your project
 1. [Download the newest .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
 2. While your project is open, either drag the file in, or go to the tools menu at the top, hit import local package, and select the file
