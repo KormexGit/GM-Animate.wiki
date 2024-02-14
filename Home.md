@@ -17,7 +17,7 @@ For reference on what different functions do, check out the following pages:
 
 - LTS is supported! Also works for any monthly version 2022.0 or later. 
 
-- GM Animate doesn't interfere with GameMaker's built in assigned sprite animation (unless you use [animation_set_instance_mask](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_instance_mask)), so you can continue using built in animation and only use GM Animate when you need one of it's features.
+- GM Animate doesn't interfere with GameMaker's built in assigned sprite animation (unless you use [animation_set_instance_mask](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_instance_mask)), so if desired you can continue using built in animation and only use GM Animate when you need one of it's features.
 
 - Does **NOT** support having copy on write for arrays enabled, make sure it's disabled to avoid problems.
 
