@@ -146,4 +146,4 @@ animation_queue_get_all_indexes(_sprite, _track = 0)
 | _sprite | Sprite Asset | The sprite to check for |
 | _track | Real (Int) | (Optional) The track to check |
 
-Returns: Array
+Returns: Array of reals
