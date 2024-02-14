@@ -29,7 +29,7 @@ animation_change(_sprite, _starting_image_index = 0, _loop = true, _track = 0)
 | Argument | Type | Description |
 | --- | --- | --- |
 | _sprite | Sprite Asset | The sprite to change the animation to |
-| _starting_image_index | Real (Int) | (Optional) The frame to start the new animation on. Pass -1 to keep the image_index of the previous animation |
+| _starting_image_index | Real | (Optional) The frame to start the new animation on. Pass -1 to keep the image_index of the previous animation |
 | _loop | Boolean | (Optional) Whether the animation should loop or not when it finishes |
 | _track | Real (Int) | (Optional) The track to change the animation of |
 
@@ -108,7 +108,7 @@ animation_on_frame(_frame, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _frame | Real | (Optional) The frame to check |
+| _frame | Real | The frame to check |
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
@@ -125,7 +125,7 @@ animation_on_frame(_frame, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _frame | Real | (Optional) The frame to check |
+| _frame | Real | The frame to check |
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
