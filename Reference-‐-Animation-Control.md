@@ -52,7 +52,7 @@ animation_draw(_x = x, _y = y, _track = 0)
 | --- | --- | --- |
 | _x | Real | (Optional) The x coordinate to draw the animation at |
 | _y | Real | (Optional) The y coordinate to draw the animation at |
-| _track | Real (Int) | (Optional) The track to draw. Accepts `all` |
+| _track | Real (Int) | (Optional) The track to draw. Pass `all` to draw all tracks at once |
 
 Returns: N/A (undefined)
 
@@ -144,7 +144,7 @@ animation_get(_track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _track | Real (Int) | (Optional) The track to get. Accepts `all` |
+| _track | Real (Int) | (Optional) The track to get. Pass `all` to get an array of all animation structs |
 
 Returns: [Animation Struct](Animation-struct-and-variables) or array of animation structs (if `all` passed as track)
 
@@ -158,7 +158,7 @@ animation_exists(_track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _track | Real (Int) | (Optional) The track to check for |
+| _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
 
@@ -172,10 +172,38 @@ animation_delete(_track)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _track | Real (Int) | (Optional) The track to delete |
+| _track | Real (Int) | (Optional) The track to delete. Pass `all` to delete all animation tracks at once |
 
 Returns: N/A (Undefined)
 
 &nbsp;
 &nbsp;
 
+&nbsp;
+&nbsp;
+
+# animation_set_looping
+Sets a specified track to loop or not loop. You can also change the `loop` variable in the [animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables) directly.
+```gml
+animation_set_looping(_loop, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _loop | Bool | Whether to set looping to true or false |
+| _track | Real (Int) | (Optional) The track to set looping on. Pass `all` to set looping on every track at once |
+
+Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
+# animation_get_looping
+Checks if the specified track is currently looping or not.
+```gml
+animation_set_looping(_loop, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: N/A (Undefined)
