@@ -23,7 +23,7 @@ For reference on what different functions do, check out the following pages:
 
 - If a function is prefixed with two underscores `__animation_`, it's a private function and should not be used. Any function that is prefixed with just `animation_` is a public function and is free to use.
 
-- Animations are updated via a global time source, which runs in between begin step and end step. This is unchangeable time source behavior, so if you need to do something prior to animations being updated in the current step, you should run that code in begin step.
+- Animations are updated via a global time source, which runs in between begin step and step. This is unchangeable time source behavior, so if you need to do something prior to animations being updated in the current step, you should run that code in begin step.
 
 ## Adding GM Animate to your project
 1. [Download the newest .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
