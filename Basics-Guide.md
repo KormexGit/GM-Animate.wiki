@@ -1,6 +1,6 @@
 # Basics Guide
 ## Adding GM Animate to your project
-1. [Download the .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
+1. [Download the newest .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
 2. While your project is open, either drag the file in, or go to the tools menu at the top, hit import local package, and select the file
 3. Click "add all" and then "import"
 4. A folder called "GM Animate" should appear in your asset browser
