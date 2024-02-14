@@ -17,7 +17,7 @@ Returns: N/A (Undefined)
 &nbsp;
 &nbsp;
 
-# animation_animation_get_global_pause
+# animation_get_global_pause
 
 Returns whether the global time source is currently paused or not.
 ```gml
