@@ -3,7 +3,7 @@ There are two options for pausing animations: you can pause the global time sour
 
 # animation_set_global_pause
 
-Pauses the global time source used by GM Animate. This will stop all animations from updating in any way, including ones started after this function is called. If you instead want to pause only animations that already exist, use [animation_set_pause_all](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause_all).
+Pauses or unpauses the global time source used by GM Animate. This will stop all animations from updating in any way, including ones started after this function is called. If you instead want to pause only animations that already exist, use [animation_set_pause_all](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause_all).
 
 ```gml
 animation_set_global_pause(_pause)
