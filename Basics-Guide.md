@@ -7,7 +7,7 @@
 5. You're all set! 
 
 > [!WARNING]
-> GM Animate will not work properly if you have copy on write behavior enabled for arrays!
+> GM Animate will not work properly if you have the legacy copy on write behavior enabled for arrays!
 
 ## Playing your object's animations with GM Animate
 You can get the same functionality as assigning a sprite to an object by adding two lines of code.
