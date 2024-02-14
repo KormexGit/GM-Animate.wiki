@@ -106,31 +106,29 @@ animation_set_instance_mask(true, true);
 &nbsp;
 
 ## Other useful functions
-GM Animate also has a handful of other handy functions:
+GM Animate also has a handful of other handy functions.
 
+[animation_finished](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_finished) checks if an animation reached the end of it's final frame this step:
 ```gml
 if animation_finished() {
     state = idle;
 }
 ```
-[animation_finished](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_finished) checks if an animation reached the end of it's final frame this step.
 
+[animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) checks if an animation is on the specified frame. It will return true every step that the animation is on that frame:
 ```gml
 if animation_on_frame(6) {
     part_particles_create(part_system, x, y, part_sparks, 5);
 }
 ```
 
-[animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) checks if an animation is on the specified frame. It will return true every step that the animation is on that frame.
-
+[animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) is similar to animation_on_frame, but it will only return true on the first step that the animation hits the specified frame, making it useful for things you only want to happen once per loop of the animation:
 ```gml
 if animation_enter_frame(10) {
     instance_create_layer(x, y, "Hitboxes", obj_hitbox);
 }
 ```
 
-[animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) is similar to animation_on_frame, but it will only return true on the first step that the animation hits the specified frame.
-
-For a full list of miscellaneous functions, check out the [animation control page!](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control)
+For a full list of miscellaneous functions, check out the [animation control page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control)!
 
 There are also a variety of functions to pausing and unpausing your animations to go alongside your pause system. Check out the [pausing page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing) for more info!
