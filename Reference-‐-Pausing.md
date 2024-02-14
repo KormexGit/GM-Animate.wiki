@@ -54,7 +54,7 @@ Returns: N/A (Undefined)
 Returns if an animation track is currently paused or not.
 
 ```gml
-animation_set_pause(_track = 0)
+animation_get_pause(_track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
