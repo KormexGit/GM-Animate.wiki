@@ -44,7 +44,7 @@ sprite_index is present, but changing it directly will not update the frame rate
 
 # Additional variables that you are free to edit
 - loop
-    - boolean, determines if the animation loops or not. Can also be accessed with animation_get_looping and animation_set_looping.
+    - boolean, determines if the animation loops or not. Can also be accessed with [animation_get_looping](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_get_looping) and [animation_set_looping](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_set_looping).
 
 - paused
     - boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with animation_get_pause, animation_set_pause, and animation_set_pause_all.
