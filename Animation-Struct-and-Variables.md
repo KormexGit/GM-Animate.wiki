@@ -16,7 +16,7 @@ The following variables are the same as GM built ins, in both name and functiona
 There are three main ways to access the animation struct to edit it's variables:
 - Store it from the return of [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start).
 - Retrieve it using [animation_get](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_get).
-- Access the `animations` array on the object directly. This array is created when animation_start is called for the first time. Each index in the array contains the animation struct for a different track.
+- Access the `animations` array on the object directly. This array is created when animation_start is called for the first time. Each index in the array contains the animation struct for the corresponding track.
 
 Example of changing variables, with all three methods of accessing the animation struct:
 ```gml
@@ -40,7 +40,7 @@ if shoot {
 > image_xscale, image_yscale, and image_angle will not affect the object's collision mask unless you use animation_set_instance_mask.
 
 # (Not) Changing sprite_index
-sprite_index is present, but changing it directly will not update the frame rate of the animation to the new sprite, so it is not recommended to change it. Instead, animation_start can be called again to swap to a different animation, but this creates a new animation struct and thus will reset any active effects, the animation queue, and changes you made to editable variables. Use animation_change instead if you want to change which sprite is used without creating a new struct and resetting things.
+sprite_index is present, but changing it directly will not update the frame rate of the animation to the new sprite, so it is not recommended to change it. Instead, [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) can be called again to swap to a different animation, but this creates a new animation struct and thus will reset any active effects, the animation queue, and changes you made to editable variables. Use [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change) instead if you want to change which sprite is used without creating a new struct and resetting things.
 
 # Additional variables that you are free to edit
 - loop
