@@ -23,3 +23,13 @@ Does **NOT** support having copy on write for arrays enabled, make sure it's dis
 
 If a function is prefixed with two underscores `__animation_`, it's a private function and should not be used. Any function that is prefixed with just `animation_` is a public function and is free to use.
 
+## Adding GM Animate to your project
+1. [Download the .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
+2. While your project is open, either drag the file in, or go to the tools menu at the top, hit import local package, and select the file
+3. Click "add all" and then "import"
+4. A folder called "GM Animate" should appear in your asset browser
+5. You're all set! 
+
+## Updating GM Animate to a new version
+
+Select the GM Animate folder in your project, and delete it entirely. Then, follow the instructions above to re-add the new version. 
