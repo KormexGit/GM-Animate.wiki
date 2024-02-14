@@ -1,4 +1,4 @@
-There are two options for pausing animations: you can pause the global time source, will which pause the entire animation system, including animations started after the pause. Or, you can pause on an individual animation basis, with a function included to toggle pausing on all animations at once. Doing this would allow you to pause all currently active animations without pausing future ones, so you could pause all gameplay animations without pausing menu animations that are started after the pause.
+There are two options for pausing animations: you can pause the global time source, will which pause the entire animation system, including animations started after the pause. Or, you can pause on an individual animation basis, with a function included to toggle pausing on all animations at once. Doing this would allow you to pause all currently active animations without pausing future ones, so you can do things like pause all gameplay animations without pausing menu animations that are started after the pause.
 
 
 # animation_animation_set_global_pause
