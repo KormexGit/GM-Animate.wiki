@@ -33,7 +33,7 @@ List of included animation curve names:
 # animation_effect_squash_and_stretch
 Applies a squash and stretch effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables.
 
-https://github.com/KormexGit/GM-Animate/assets/100942509/b448f5da-5f87-4d3a-8971-34492160754d
+https://github.com/KormexGit/GM-Animate/assets/100942509/bff1eb06-0a7c-400a-8e50-3816678faa90
 
 ```gml
 animation_effect_squash_and_stretch(_duration, _scale, _loop, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
@@ -56,6 +56,8 @@ Returns: N/A (Undefined)
 Applies a sway effect based on an animation curve to the specified track. This works by altering the image_angle the sprite is drawn with, without altering the actual image_angle variables. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
 
 You can optionally add an offset to the x and y that the rotation uses as it's origin. For example, a 50x50 sprite with a centered origin could be given an offset of 0, 25 to make it rotate from the bottom of the sprite instead of the center. This is purely visual and does not affect the actual origin of the sprite at all.
+
+https://github.com/KormexGit/GM-Animate/assets/100942509/48ed3d6c-18ed-4253-a9d0-c7a8de5e9c43
 
 ```gml
 animation_effect_sway(_duration, _range, _x_offset = 0, _y_offset = 0, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
@@ -82,6 +84,8 @@ Applies an oscillate effect based on an animation curve to the specified track. 
 By default the animation will oscillate up and down, but you can use the `_direction` argument to make it oscillate at any angle you want.
 
 You can optionally loop this effect to get similar results to applying a sine wave to an object's y coordinate, but with an animation curve.
+
+https://github.com/KormexGit/GM-Animate/assets/100942509/412913cd-5f19-4aac-bd11-9a7d3485ad09
 
 ```gml
 animation_effect_oscillate(_duration, _range, _direction = 90, _loop = false, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
