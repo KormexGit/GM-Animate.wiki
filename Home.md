@@ -12,6 +12,8 @@ For reference on what different functions do, check out the following pages:
 
 [Animation Queue](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Queue): Information about the animation queue and all functions related to it.
 
+&nbsp;
+&nbsp;
 
 ## Important general info about GM Animate
 
@@ -27,7 +29,8 @@ For reference on what different functions do, check out the following pages:
 
 - Calling [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start) on an object will create a variable called `animations`, which is an array that will hold all of the animation data for that object. Make sure you do not use `animations` for anything else, and do not set any of the indexes in the array to anything directly. You are welcome to access or edit specific variables inside structs contained the array, details on how to do so can be found [on this page](https://github.com/KormexGit/GM-Animate/wiki/Animation-Struct-and-Variables#built-in-variables-that-you-can-freely-edit).
 
-- Deactivating an instance will _not_ stop it's animations from running. See the [page on pausing](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#info-about-using-instance-deactivation) for more information.
+&nbsp;
+&nbsp;
 
 ## Adding GM Animate to your project
 1. [Download the newest .yymps file here](https://github.com/KormexGit/GM-Animate/releases)
@@ -35,6 +38,9 @@ For reference on what different functions do, check out the following pages:
 3. Click "add all" and then "import"
 4. A folder called "GM Animate" should appear in your asset browser
 5. You're all set! 
+
+&nbsp;
+&nbsp;
 
 ## Updating GM Animate to a new version
 
