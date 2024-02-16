@@ -207,3 +207,31 @@ animation_set_looping(_loop, _track = 0)
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
+# animation_get_sprite_width
+Returns the animation's sprite_width. This is calculated the same way GM's built in sprite_width is, so it's the base width multiplied by xscale.
+```gml
+animation_get_sprite_width(_track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
+# animation_get_sprite_height
+Returns the animation's sprite_height. This is calculated the same way GM's built in sprite_height is, so it's the base height multiplied by yscale.
+```gml
+animation_get_sprite_height(_track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _track | Real (Int) | (Optional) The track to check |
+
+Returns: N/A (Undefined)
