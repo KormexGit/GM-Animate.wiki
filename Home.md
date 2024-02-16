@@ -45,3 +45,7 @@ For reference on what different functions do, check out the following pages:
 ## Updating GM Animate to a new version
 
 Select the GM Animate folder in your project, and delete it entirely. Then, follow the instructions above to re-add the new version. 
+
+## Reporting bugs
+
+Found a bug or other issue with GM Animate? Feel free to make an issue here on Github! You can also come join the [GameMaker Kitchen discord server](https://discord.gg/8krYCqr) and head over to the thread for GM Animate in the `your_resources` forum.
