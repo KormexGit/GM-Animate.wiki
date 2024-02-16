@@ -1,11 +1,5 @@
 There are two options for pausing animations: you can pause the global time source, will which pause the entire animation system, including animations started after the pause. Or, you can pause on an individual animation basis, with a function included to toggle pausing on all animations at once. Doing this would allow you to pause all currently active animations without pausing future ones, so you can do things like pause all gameplay animations without pausing menu animations that are started after the pause.
 
-# Info about using instance deactivation
-Using GameMaker's functions to deactivate an instance will **_not_** pause it's animations. This is due to animations being handled by a global time source that is not attached to any particular instance. If you deactivate an instance, make sure to pause it in some way first to prevent the animation, effects, queue, etc. from continuing to progress while it's deactivated. Using any of animation_set_pause, animation_set_pause_all, or animation_set_global_pause will all work for this purpose.
-
-&nbsp;
-&nbsp;
-
 # animation_set_global_pause
 
 Pauses or unpauses the global time source used by GM Animate. This will stop all animations from updating in any way, including ones started after this function is called. If you instead want to pause only animations that already exist, use [animation_set_pause_all](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause_all).
