@@ -6,6 +6,10 @@
 4. A folder called "GM Animate" should appear in your asset browser
 5. You're all set! 
 
+## Updating GM Animate to a new version
+
+Select the GM Animate folder in your project, and delete it entirely. Then, follow the instructions above to re-add the new version. 
+
 > [!WARNING]
 > GM Animate will not work properly if you have the legacy copy on write behavior enabled for arrays!
 
