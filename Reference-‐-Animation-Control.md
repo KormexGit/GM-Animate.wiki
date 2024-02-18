@@ -103,12 +103,19 @@ Returns: `Bool`
 # animation_on_frame
 Checks if the animation on the specified track is currently on the specified frame. This function will return true _every_ step that the animation is on that frame if the animation is on that frame for multiple steps. If you want to check for the animation arriving at a frame for the first time, use [animation_enter_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_enter_frame) instead.
 
+You can optionally pass an array of frames to check multiple frames in one call:
+```
+if animation_on_frame([2, 6, 11]) {
+    //do something while on frames 2, 6, and 11
+}
+```
+
 ```gml
 animation_on_frame(_frame, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _frame | Real | The frame to check |
+| _frame | Real or Array of Reals | The frame to check, or array of frames to check |
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
@@ -120,12 +127,19 @@ Returns: `Bool`
 Checks if the animation on the specified track just reached the specified frame for the first time this loop. This function will only return true the first step that the animation reaches the specified frame. This is useful for spawning hitboxes or other one time only actions.
 If you want to check for the animation being on a frame regardless of how long it's been on it, use [animation_on_frame](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_on_frame) instead.
 
+You can optionally pass an array of frames to check multiple frames in one call:
+```
+if animation_enter_frame([1, 4, 8]) {
+    //do something when first arriving at frames, 1, 4, and 8
+}
+```
+
 ```gml
 animation_on_frame(_frame, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
-| _frame | Real | The frame to check |
+| _frame | Real or Array of Reals | The frame to check, or array of frames to check |
 | _track | Real (Int) | (Optional) The track to check |
 
 Returns: `Bool`
