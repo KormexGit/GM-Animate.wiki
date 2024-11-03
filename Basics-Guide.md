@@ -14,12 +14,17 @@ Select the GM Animate folder in your project, and delete it entirely. Then, foll
 > GM Animate will not work properly if you have the legacy copy on write behavior enabled for arrays!
 
 ## Playing your object's animations with GM Animate
-You can get the same functionality as assigning a sprite to an object by adding two lines of code.
+You can get the same functionality as assigning a sprite to an object by adding three lines of code.
 
 In the create event:
 
 ```gml
 anim = animation_start(spr_idle);
+```
+
+In the step event:
+```gml
+animation_run();
 ```
 
 In the draw event:
