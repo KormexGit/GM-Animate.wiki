@@ -3,6 +3,9 @@ All effects can be applied to any animation you've previously started with just 
 > [!IMPORTANT]
 > Effects do not affect the animation's built in variables like image_xscale, image_speed, etc. They instead use their own private offset variables.
 
+> [!NOTE]
+> You must have an animation set up on the object before using an effect. Make sure you call animation_start, animation_run, and animation_draw on the object. See the [playing an animation](https://github.com/KormexGit/GM-Animate/wiki/Basics-Guide#playing-your-objects-animations-with-gm-animate) section of the basics guide for details.
+
 # Animation Curves for Effects
 Some effects use animation curves. There are a handful of animation curves included in the Animation Curves folder, but you can also make your own. If you do so, follow this format:
 - Two channels, one called `x` and one called `y`
