@@ -59,7 +59,7 @@ With that, you should be able to do everything GM's built in animation can do. N
 &nbsp;
 
 ## Using effects
-Effects can be applied to your animation with just one line of code!
+Effects can be applied to your animation with just one line of code! Note that the effects only work when using GM Animate's animation system, and cannot be called in isolation on an object still using GameMaker's built in animation.
 
 ```gml
 animation_effect_shake(30, 5);
