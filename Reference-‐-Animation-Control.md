@@ -20,6 +20,20 @@ Returns: [Animation struct](https://github.com/KormexGit/GM-Animate/wiki/Animati
 &nbsp;
 &nbsp;
 
+# animation_run
+When using manual mode, this function must be called every step for your animations to process. If you are using automatic mode, this function can be ignored.
+
+> [!NOTE]
+> This function should only be called once per step on each object! It will run all of the animation tracks with one call.
+
+```gml
+animation_run()
+```
+Returns: N/A (undefined)
+
+&nbsp;
+&nbsp;
+
 # animation_change
 Changes what sprite is used by an animation track, without resetting things like variables, effects, etc. A notable exception is image_speed, which will be reset to 1 if the previous animation had image_speed set to 0 as a result of having loop set to false. By default, image_index will also reset to 0, but you can pass -1 to the _starting_image_index argument to keep the image_index the previous animation was on.
 
