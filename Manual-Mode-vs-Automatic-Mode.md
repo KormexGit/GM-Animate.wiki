@@ -1,8 +1,0 @@
-There are two ways of running your animations that you've started with [animation_start](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_start). The default is manual mode. When using manual mode, you must call [animation_run](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_run) in one of the object's step events.
-
-The second option is automatic mode. This can be changed to by going to the `Config (Edit me!)` folder, opening `scr_animation_config`, and changing the `ANIMATION_AUTOMATIC_MODE` macro to true. With automatic mode enabled, you no longer need to call animation_run(), as animations will be updated automatically each step via a global time source. While more convenient, there are a couple potential issues with automatic mode that led to me adding manual mode and making it the default.
-
-- The animations will always update between begin step and step. This cannot be changed due to how time sources work. 
-- In some situations, the animations can stay active even after the object they belong to has been destroyed. This is due to how GameMaker's garbage collector works, and cannot be changed on my end. I ran into some unavoidable crashes related to leaving a room and then quickly returning to it when not enough garbage was being generated to trigger the garbage collector to run.
-
-There is a possibility of me removing automatic mode entirely in the future, due to the garbage collector issue sometimes causing crashes that I cannot reasonably prevent.
