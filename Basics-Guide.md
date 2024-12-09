@@ -114,6 +114,23 @@ animation_set_instance_mask(true, true);
 &nbsp;
 &nbsp;
 
+## Using animation events
+
+Animation events allow you to make code run when a specified sprite hits a specified frame in a "fire and forget" way. Instead of needing to check what the current sprite and frame are in step, you can add an animation event in the create event and your code will run automatically!
+
+As an example, this code would add an event to your walking sprite which plays a footstep sound on frames 3 and 6:
+
+```gml
+animation_event_add(spr_player_walk, [3, 6], function() {
+	audio_play_sound(snd_footstep, 0, false);
+})
+```
+
+Check out the [animation event](https://github.com/KormexGit/GM-Animate/wiki/Animation-Events) page for more info!
+
+&nbsp;
+&nbsp;
+
 ## Other useful functions
 GM Animate also has a handful of other handy functions.
 
@@ -140,4 +157,4 @@ if animation_enter_frame(10) {
 
 For a full list of miscellaneous functions, check out the [animation control page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control)!
 
-There are also a variety of functions to pausing and unpausing your animations to go alongside your pause system. Check out the [pausing page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing) for more info!
+There are also functions to pause animations. Check out the [pausing page](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing) for more info!
