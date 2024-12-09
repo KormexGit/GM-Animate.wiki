@@ -58,7 +58,7 @@ sprite_index is present in the animation struct, but changing it directly will n
 > If loop is set to false, the animation's image_speed will be set to 0 when it finishes. If [animation_change](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Animation-Control#animation_change) is called after, then image_speed will be set back to 1.
 
 - paused
-    - boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with [animation_get_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_get_pause), [animation_set_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause), and [animation_set_pause_all](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause_all).
+    - boolean, pausing will stop the animation and any active effects from progressing. Can also be accessed with [animation_get_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_get_pause) and [animation_set_pause](https://github.com/KormexGit/GM-Animate/wiki/Reference-%E2%80%90-Pausing#animation_set_pause).
 
 > [!NOTE]
 > Pausing is different from the hitstop effect. Pausing will pause everything, including effects, while hitstop only stops the animation itself and  effects will continue to update.
