@@ -118,7 +118,7 @@ animation_set_instance_mask(true, true);
 
 Animation events allow you to make code run when a specified sprite hits a specified frame in a "fire and forget" way. Instead of needing to check what the current sprite and frame are in step, you can add an animation event in the create event and your code will run automatically!
 
-As an example, this code would add an event to your walking sprite which plays a footstep sound on frames 3 and 6:
+As an example, this code would add an animation event to your walking sprite which will play a footstep sound whenever spr_player_walk hits frame 3 or 6:
 
 ```gml
 animation_event_add(spr_player_walk, [3, 6], function() {
