@@ -73,6 +73,33 @@ Returns: N/A (undefined)
 &nbsp;
 &nbsp;
 
+# animation_draw_ext
+Draws an animation with specific parameters instead of using the built in variables, similar to the difference between draw_sprite and draw_sprite_ext. Internally this is a draw_sprite_ext call, so you are free to call it in draw GUI or apply shaders to it like you would any other draw_sprite call.
+ 
+You can pass `all` as the track argument to draw all tracks at once, though they will all be drawn at the same coordinates. They will draw in ascending track order, so track 0 will draw first, then track 1 on top of it, etc.
+
+Every argument is optional, so you can skip them by passing `undefined` or exclude them to use the animation's built in variable.
+
+```gml
+animation_draw_ext(_x = undefined, _y = undefined, _image_index = undefined, _image_xscale = undefined, _image_yscale = undefined, _image_angle = undefined, _image_blend = undefined, _image_alpha = undefined, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _x | Real | (Optional) The x coordinate to draw the animation at |
+| _y | Real | (Optional) The y coordinate to draw the animation at |
+| _image_index | Real | (Optional) The frame of the sprite to draw |
+| _image_xscale | Real | (Optional) The xscale to draw the animation with |
+| _image_yscale | Real | (Optional) The yscale to draw the animation with |
+| _image_angle | Real | (Optional) The angle to draw the animation at |
+| _image_blend | Real | (Optional) The color blend to draw the animation with |
+| _image_alpha | Real | (Optional) The alpha to draw the animation at |
+| _track | Real (Int) | (Optional) The track to draw. Pass `all` to draw all tracks at once |
+
+Returns: N/A (undefined)
+
+&nbsp;
+&nbsp;
+
 # animation_set_instance_mask
 Sets variables on the calling instance to make it's variables match that of the specified animation track. The exact variable changes are as follows:
 - mask_index will be set to the sprite_index of the animation track
@@ -155,6 +182,23 @@ animation_on_frame(_frame, _track = 0)
 | --- | --- | --- |
 | _frame | Real or Array of Reals | The frame to check, or array of frames to check |
 | _track | Real (Int) | (Optional) The track to check |
+
+Returns: `Bool`
+
+&nbsp;
+&nbsp;
+
+# animation_set_variable
+Set a variable for the animation, with a track argument so you have the option of setting it for all tracks at once. Intended for use with built in variables like "image_index", "image_xscale", "image_angle", etc. The variable name must be passed as a string: `"image_angle"`, not `image_angle`.
+
+```gml
+animation_set_variable(_variable_name, _value, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _variable_name | String | The variable you want to change, as a string |
+| _value | Real | The value to set the variable to |
+| _track | Real (Int) | (Optional) The track to set the variable for. Pass `all` to set the variable for all tracks at once |
 
 Returns: `Bool`
 
