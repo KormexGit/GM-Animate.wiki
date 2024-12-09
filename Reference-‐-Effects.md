@@ -39,7 +39,7 @@ Applies a squash and stretch effect based on an animation curve to the specified
 https://github.com/KormexGit/GM-Animate/assets/100942509/bff1eb06-0a7c-400a-8e50-3816678faa90
 
 ```gml
-animation_effect_squash_and_stretch(_duration, _scale, _loop_count = 1, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+animation_effect_squash_and_stretch(_duration, _scale, _loop_count = 1, _curve = animation_curve_bounce_thrice, _reverse_xy = false, _track = 0)
 ```
 | Argument | Type | Description |
 | --- | --- | --- |
@@ -48,6 +48,28 @@ animation_effect_squash_and_stretch(_duration, _scale, _loop_count = 1, _curve =
 | _loop_count | Real | (Optional) How many times the effect should loop. Pass `infinity` to loop forever |
 | _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
 | _reverse_xy | Bool | (Optional) If true, swaps the x and y channels of the animation curve to make things squash the other way |
+| _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
+
+Returns: N/A (Undefined)
+
+&nbsp;
+&nbsp;
+
+# animation_effect_pulse
+Applies a pulse effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables. This effect only uses one channel of the animation curve, x by default. Pass `true` for the _reverse_xy argument to use the y channel instead.
+
+https://github.com/user-attachments/assets/05d01616-99be-454d-8aa5-6717fe9b33d2
+
+```gml
+animation_effect_pulse(_duration, _scale, _loop_count = 1, _curve = animation_curve_bounce_once, _reverse_xy = false, _track = 0)
+```
+| Argument | Type | Description |
+| --- | --- | --- |
+| _duration | Real | How long the pulse should last, measured in game frames |
+| _scale | Real | How big the pulse should be, measured as a percent. Should typically be a value between 0.1 and 0.9 |
+| _loop_count | Real | (Optional) How many times the effect should loop. Pass `infinity` to loop forever |
+| _curve | Animation Curve Asset | (Optional) The animation curve to use. Use an included one or make your own! |
+| _reverse_xy | Bool | (Optional) If true, uses the y channel of the animation curve instead of the x channel |
 | _track | Real (Int) | (Optional) The track to apply the effect to. Pass `all` to apply the effect to every track |
 
 Returns: N/A (Undefined)
