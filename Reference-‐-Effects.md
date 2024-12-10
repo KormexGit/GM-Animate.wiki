@@ -57,7 +57,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_pulse
-Applies a pulse effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables. This effect only uses one channel of the animation curve, x by default. Pass `true` for the _reverse_xy argument to use the y channel instead.
+Applies a pulse effect based on an animation curve to the specified track. This works by altering the xscale and yscale the sprite is drawn with, without altering the actual image_xscale or image_yscale variables. This effect only uses the "x" channel of the animation curve, unless _reverse_xy is enabled in which case it will only use the "y" channel.
 
 https://github.com/user-attachments/assets/05d01616-99be-454d-8aa5-6717fe9b33d2
 
