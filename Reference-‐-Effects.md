@@ -1,7 +1,8 @@
 All effects can be applied to any animation you've previously started with just a single line of code! The effect will progress automatically, and you can run as many effects as you want at once (you can even stack the same effect multiple times!)
 
-> [!IMPORTANT]
-> Effects do not affect the animation's built in variables like image_xscale, image_speed, etc. They instead use their own private offset variables. This means effects will all be relative to the animation's existing scale, angle, alpha, etc. values.
+Effects do not affect the animation's built in variables like image_xscale, image_speed, etc. They instead use their own offset variables. This means effects will all be relative to the animation's existing scale, angle, alpha, etc. values. These offset variables exist directly in the animation struct, so if desired they can be accessed to check their values. The names of these offset variables are as follows:
+x_offset, y_offset, xscale_offset, yscale_offset, angle_offset, alpha_offset.
+
 
 > [!NOTE]
 > You must have an animation set up on the object before using an effect. Make sure you call animation_start, animation_run, and animation_draw on the object. See the [playing an animation](https://github.com/KormexGit/GM-Animate/wiki/Basics-Guide#playing-your-objects-animations-with-gm-animate) section of the basics guide for details.
