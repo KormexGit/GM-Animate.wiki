@@ -79,7 +79,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_sway
-Applies a sway effect based on an animation curve to the specified track. This works by altering the image_angle the sprite is drawn with, without altering the actual image_angle variables. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
+Applies a sway effect based on an animation curve to the specified track. This works by altering the image_angle the sprite is drawn with, without altering the actual image_angle variable. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
 
 You can optionally add an offset to the x and y that the rotation uses as it's origin. For example, a 50x50 sprite with a centered origin could be given an offset of 0, 25 to make it rotate from the bottom of the sprite instead of the center. This is purely visual and does not affect the actual origin of the sprite at all.
 
@@ -105,7 +105,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_oscillate
-Applies an oscillate effect based on an animation curve to the specified track. This works by applying an offset to the x and y the sprite is drawn at. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
+Applies an oscillate effect based on an animation curve to the specified track. This works by applying an offset to the x and y the sprite is drawn at, without changing the actual x and y variables. This effect only uses the "x" channel of the animation curve, unless `_reverse_xy` is enabled in which case it will only use the "y" channel.
 
 By default the animation will oscillate up and down, but you can use the `_direction` argument to make it oscillate at any angle you want.
 
@@ -154,7 +154,7 @@ Returns: N/A (Undefined)
 &nbsp;
 
 # animation_effect_shake
-Applies a shake effect to the specified track. This looks similar to a screenshake, but only applied to a single sprite.
+Applies a shake effect to the specified track. Looks similar to a screenshake, but only applied to a single sprite. This works by applying an offset to the x and y the sprite is drawn at, without changing the actual x and y variables.
 
 https://github.com/KormexGit/GM-Animate/assets/100942509/1f1af6d6-d7ff-48c0-b924-c10e2d58c4e8
 
